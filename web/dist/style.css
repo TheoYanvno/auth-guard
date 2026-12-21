@@ -1,0 +1,16 @@
+:root{--bg:#0f1420;--card:#171e2d;--line:#273048;--ink:#e7ebf3;--muted:#9aa6bf;--accent:#7c9cff;--good:#4ccf8a;--bad:#ff5c6c;--warn:#f6c34b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1150px;margin:0 auto;padding:20px 16px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header h1{margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap}.who{color:var(--muted)}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;margin:4px 6px 4px 0}
+button.on{outline:2px solid var(--accent)}button.primary{background:var(--accent);color:#0b1020;border:0;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}.narrow{max-width:420px;margin:8vh auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wide{grid-column:1/-1}@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.field{display:flex;flex-direction:column;gap:4px;margin:10px 0;color:var(--muted);font-size:.95rem}
+input,select{font:inherit;color:var(--ink);background:#0b0f18;border:1px solid var(--line);border-radius:8px;padding:9px;width:100%}select{width:auto}
+.links{font-size:.9rem}a{color:var(--accent)}.ok{color:var(--good)}.err{color:var(--bad)}.small{color:var(--muted);font-size:.85rem}
+.secret{display:block;font-size:1.2rem;letter-spacing:.08em;background:#0b0f18;padding:10px;border-radius:8px;word-break:break-all}
+.codes{margin-top:12px;border-top:1px solid var(--line)}.codes ol{columns:2}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tag{padding:2px 8px;border-radius:999px;font-size:.8rem;font-weight:600;color:#0b1020}.good{background:var(--good)}.bad{background:var(--bad)}.warn{background:var(--warn)}
+tr.alert td{color:#ffb3ba}.actions{white-space:nowrap}.search{margin-bottom:10px}
