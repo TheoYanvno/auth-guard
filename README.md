@@ -2,7 +2,7 @@
 
 Identity and access management: secure sign-in, roles enforced on the server, two-step sign-in with an authenticator app, and an audit trail of everything that happens to an account.
 
-## What it does
+## Features
 
 - **Registration and sign-in** with passwords hashed by scrypt (a unique salt each), NIST-style password rules (12 characters or more, a blocklist of the most common passwords, not the username or email; no forced symbols), and the same answer and the same time whether or not an account exists.
 - **Lockout and rate limits:** five wrong passwords lock the account for 15 minutes; sign-in, registration, password reset and code attempts are limited per address.
@@ -14,9 +14,9 @@ Identity and access management: secure sign-in, roles enforced on the server, tw
 - **Security headers** on every response: a strict Content-Security-Policy, `X-Frame-Options: DENY`, `nosniff`, no referrer.
 - **React pages** for signing in, the second step, registration, forgotten passwords, the account (two-step setup, recovery codes, password, sessions) and the admin view (accounts with role, status, two-step and sessions; unlock, disable, sign out; the audit log with a filter).
 
-## Run it (Windows, macOS or Linux)
+## Run it
 
-Python 3.10 or newer; nothing to install.
+Works on Windows, macOS and Linux with Python 3.10 or newer; nothing to install.
 
 ```
 python -m authguard create-admin yourname you@example.org     # asks for the password
@@ -27,15 +27,9 @@ Sign in, turn on two-step sign-in under My account, and the Admin tab opens. Ema
 
 Tests: `python -m unittest discover tests` (including RFC 6238's own test vectors). To rebuild the pages: `npm install` then `npm run build`.
 
-## What's next
-
-- WebAuthn passkeys
-- SMTP sending and email verification at registration
-- PostgreSQL for more than one server
-
 ## Built with
 
-Python (standard library only: `hashlib.scrypt`, `hmac`, `secrets`, `sqlite3`, `wsgiref`), SQLite, React and esbuild. The plan's ASP.NET Core Identity, EF Core and PostgreSQL version is left for later; this one builds the same protections by hand, in the open, so each one can be read and tested.
+Python (standard library: `hashlib.scrypt`, `hmac`, `secrets`, `sqlite3`, `wsgiref`), SQLite, React, esbuild
 
 ## Responsible use
 
